@@ -1,0 +1,9 @@
+# Documentation and notes
+^/?README(\..*)?$
+^/?NOTES?(\..*)?$
+\.md$
+
+# Editor backup and temporary files
+~$
+\.swp$
+\.swo$
