@@ -144,3 +144,31 @@ hl.window_rule({
     rounding = 0,
     force_rgbx = true,
 })
+
+-- 1. Clean workspace pinned to DP-1
+hl.workspace_rule({
+    workspace = "name:displaycal-dp",
+    monitor = "DP-1",
+    gaps_in = 0,
+    gaps_out = 0,
+    border_size = 0,
+    decorate = false,
+})
+
+-- 2. Clean workspace pinned to HDMI-A-1
+hl.workspace_rule({
+    workspace = "name:displaycal-hdmi",
+    monitor = "HDMI-A-1",
+    gaps_in = 0,
+    gaps_out = 0,
+    border_size = 0,
+    decorate = false,
+})
+
+hl.window_rule({
+    name = "discord-workspace",
+    match = {
+        class = "^(discord|[Cc]ord|com\\.discordapp\\.Discord)$",
+    },
+    workspace = "8 silent",
+})

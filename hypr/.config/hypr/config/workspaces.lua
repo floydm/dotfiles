@@ -9,28 +9,7 @@ hl.workspace_rule({ workspace = "4", monitor = MONITOR2, default = true, persist
 hl.workspace_rule({ workspace = "5", monitor = MONITOR2, default = true, persistent = true })
 hl.workspace_rule({ workspace = "6", monitor = MONITOR2, default = true, persistent = true })
 hl.workspace_rule({ workspace = "7", monitor = MONITOR2, default = true, persistent = true })
-
--- 1. Clean workspace pinned to DP-1
-hl.workspace_rule({
-    workspace = "name:displaycal-dp",
-    monitor = "DP-1",
-    gaps_in = 0,
-    gaps_out = 0,
-    border_size = 0,
-    decorate = false,
-})
-
--- 2. Clean workspace pinned to HDMI-A-1
-hl.workspace_rule({
-    workspace = "name:displaycal-hdmi",
-    monitor = "HDMI-A-1",
-    gaps_in = 0,
-    gaps_out = 0,
-    border_size = 0,
-    decorate = false,
-})
-
-
+hl.workspace_rule({ workspace = "8", monitor = MONITOR2, persistent = true })
 
 -- For other layouts such as scrolling, see example below
 -- hl.workspace_rule({ workspace = "1", monitor = MONITOR1, default = true, persistent = true, layout = "scrolling" })
