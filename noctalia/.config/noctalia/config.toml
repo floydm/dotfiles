@@ -8,13 +8,17 @@ order = [ "default" ]
     capsule_radius = 9
     capsule_thickness = 0.99999998137354851
     center = [ "workspaces" ]
-    end = [ "audio_visualizer", "group:g1", "brightness", "clock", "session" ]
+    end = [ "group:g1", "clock", "session" ]
     font_weight = 400
-    margin_edge = 5
-    margin_ends = 7
-    padding = 1
-    start = [ "launcher", "group:g2", "taskbar", "active_window" ]
-    thickness = 28
+    margin_edge = 6
+    margin_ends = 6
+    padding = 0
+    radius = 0
+    start = [ "launcher", "wallpaper", "weather", "taskbar", "active_window" ]
+    thickness = 32
+
+        [bar.default.dead_zone.actions]
+        middle = "annotate"
 
         [[bar.default.capsule_group]]
         accordion = false
@@ -28,57 +32,54 @@ order = [ "default" ]
         padding = 7.0
         radius = 9.0
 
-        [[bar.default.capsule_group]]
-        accordion = false
-        accordion_direction = "end"
-        border_width = 1.0
-        enabled = true
-        fill = "surface"
-        id = "g2"
-        members = [ "wallpaper", "weather" ]
-        opacity = 1.0
-        padding = 7.0
-        radius = 9.0
-
 [calendar]
 enabled = true
 
 [desktop_widgets]
 schema_version = 2
-widget_order = []
+widget_order = [ "desktop-widget-0000000000000001" ]
 
     [desktop_widgets.grid]
-    cell_size = 16
+    cell_size = 64
     major_interval = 4
-    visible = true
+    visible = false
 
-    [desktop_widgets.widget]
+    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    box_height = 32.0
+    box_width = 1888.0
+    cx = 960.0
+    cy = 1064.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
+        background = false
+        bands = 128
+        color_1 = "primary_container"
+        color_2 = "primary_container"
+        mirrored = true
+        show_wave = false
+        show_when_idle = true
 
 [dock]
 active_monitor_only = true
 background_opacity = 0.99999997764825821
 cross_axis_padding = 6
-enabled = true
+enabled = false
 icon_size = 34
 inactive_opacity = 0.99999997764825821
 inactive_scale = 1.0
 item_spacing = 3
-launcher_custom_image = "/home/nugget/Pictures/debian_original_logo_icon_146566.webp"
+launcher_custom_image = "/home/nugget/.local/share/icons/debian.svg"
 launcher_custom_image_colorize = true
 launcher_icon = "brand-debian"
 launcher_position = "start"
 magnification_scale = 2.0
 main_axis_padding = 12
-pinned = [
-    "org.gnome.Nautilus",
-    "Alacritty",
-    "firefox",
-    "dev.zed.Zed",
-    "blender",
-    "discord",
-    "com.orcaslicer.OrcaSlicer",
-    "org.telegram.desktop"
-]
+pinned = [ "Alacritty", "dev.zed.Zed", "blender", "discord", "org.telegram.desktop" ]
 reserve_space = false
 shadow = false
 smart_auto_hide = true
@@ -88,14 +89,14 @@ behavior_order = [ "screen-off", "idle-behavior" ]
 
     [idle.behavior.idle-behavior]
     action = "suspend"
-    enabled = false
+    enabled = true
     lock_before_suspend = false
     timeout = 360.0
 
     [idle.behavior.screen-off]
     action = "screen_off"
     enabled = true
-    timeout = 120.0
+    timeout = 180.0
 
 [location]
 address = "San Fernando, Pampanga"
@@ -103,12 +104,7 @@ address = "San Fernando, Pampanga"
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
-widget_order = [
-    "lockscreen-login-box@DP-3",
-    "lockscreen-login-box@HDMI-A-4",
-    "lockscreen-login-box@DP-1",
-    "lockscreen-login-box@HDMI-A-1"
-]
+widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@HDMI-A-1" ]
 
     [lockscreen_widgets.grid]
     cell_size = 16
@@ -177,7 +173,7 @@ widget_order = [
     box_height = 196.0
     box_width = 810.0
     cx = 960.0
-    cy = 943.5
+    cy = 898.0
     output = "HDMI-A-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -242,7 +238,7 @@ enabled = []
 
 [shell]
 avatar_path = "/home/nugget/Pictures/screenshot_20261114_000240-annotated.png"
-font_family = "DejaVu Sans"
+font_family = "Noto Sans"
 polkit_agent = true
 popup_shadows = false
 screen_time_enabled = true
@@ -258,6 +254,7 @@ screen_time_enabled = true
     size = 16
 
     [shell.screenshot]
+    directory = "/home/nugget/Pictures/Screenshots"
     show_cursor = true
 
     [shell.shadow]
@@ -265,34 +262,35 @@ screen_time_enabled = true
     direction = "center"
 
 [theme]
-builtin = "Rosé Pine"
+builtin = "Ayu"
 community_palette = "Kanagawa Dragon"
 custom_palette = "photo-2026-08-14-15-24-12-rb"
 mode = "dark"
+shell_mode = "dark"
 source = "community"
-wallpaper_scheme = "m3-rainbow"
+wallpaper_scheme = "muted"
 
     [theme.templates]
-    builtin_ids = [ "alacritty", "gtk3", "gtk4", "kcolorscheme", "qt", "umbriel" ]
+    builtin_ids = [ "gtk3", "gtk4", "hyprland", "kcolorscheme", "luciole", "qt", "umbriel" ]
     community_ids = [ "pywalfox", "discord", "zed" ]
 
 [wallpaper]
 directory = "/home/nugget/Pictures/Wallpapers"
 
     [wallpaper.default]
-    path = "/home/nugget/Pictures/Wallpapers/wallhaven-2ywd3y.png"
+    path = "/home/nugget/Pictures/Wallpapers/win7_background.jpg"
 
     [wallpaper.last]
-    path = "/home/nugget/Pictures/Wallpapers/wallhaven-2ywd3y.png"
+    path = "/home/nugget/Pictures/Wallpapers/win7_background.jpg"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/nugget/Pictures/Wallpapers/wallhaven-2ywd3y.png"
+    path = "/home/nugget/Pictures/Wallpapers/win7_background.jpg"
 
     [wallpaper.monitors.DP-3]
     path = "/home/nugget/Pictures/Wallpapers/wallhaven-0p93d9.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/nugget/Pictures/Wallpapers/wallhaven-2ywd3y.png"
+    path = "/home/nugget/Pictures/Wallpapers/win7_background.jpg"
 
     [wallpaper.monitors.HDMI-A-4]
     path = "/home/nugget/Pictures/Wallpapers/wallhaven-0p93d9.jpg"
@@ -301,6 +299,7 @@ directory = "/home/nugget/Pictures/Wallpapers"
 capsule_opacity = 0.0
 capsule_padding = 5
 display = "text_only"
+enabled = false
 
 [widget.audio_visualizer]
 capsule_fill = "surface"
@@ -321,7 +320,7 @@ capsule_fill = "surface"
 
 [widget.launcher]
 capsule_fill = "scrim"
-custom_image = "/home/nugget/Pictures/debian_original_logo_icon_146566.webp"
+custom_image = ""
 custom_image_colorize = true
 icon_color = "primary"
 
@@ -334,20 +333,20 @@ capsule_fill = "surface"
 [widget.taskbar]
 capsule = true
 capsule_fill = "scrim"
-icon_scale = 1.3500000000000001
+icon_scale = 1.0
 pinned = [
+    "dev.noctalia.luciole",
     "Alacritty",
-    "thunar",
-    "firefox",
-    "discord",
     "dev.zed.Zed",
+    "firefox-esr",
+    "discord",
     "filezilla",
     "blender",
-    "ubuntu-plasticity",
-    "com.orcaslicer.OrcaSlicer",
+    "plasticity",
     "info.febvre.Komikku",
     "org.telegram.desktop",
-    "virt-manager"
+    "com.bambulab.BambuStudio",
+    "rebelle_8"
 ]
 pinned_opacity = 1.0
 
@@ -362,7 +361,7 @@ font_weight = 700
 [widget.workspaces]
 active_pill_size = 2.0
 capsule_fill = "surface"
-capsule_opacity = 0.0
+capsule_opacity = 1.0
 capsule_padding = 8
 label_source = "name"
 max_label_chars = 2
