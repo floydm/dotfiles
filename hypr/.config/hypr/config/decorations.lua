@@ -14,6 +14,7 @@ hl.config({
             },
             inactive_border = "rgba(798bb240)",
         },
+        -- allow_tearing = true,
     },
     group = {
         col = {
@@ -38,15 +39,19 @@ hl.config({
         inactive_opacity = 1,
         fullscreen_opacity = 1,
         wobble = {
-            enabled = true,
+            enabled = false,
             mesh = 16,        -- vertices per edge (2–32, default: 12)
             stiffness = 380,  -- spring stiffness (0.0001–1000, default: 200)
             damping = 30,     -- spring damping (0–1000, default: 12)
         },
         blur = {
-            size = 5,
-            passes = 4,
+            enabled = true,
+            size = 6,
+            passes = 2,
             special = true,
         },
+        shadow = {
+            enabled = false,
+        }
     },
 })
