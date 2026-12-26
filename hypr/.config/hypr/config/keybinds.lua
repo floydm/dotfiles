@@ -65,20 +65,41 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag())
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize())
 
 -- Zoom
-local function zoomfunction(value)
-    local zoomvalue = hl.get_config("cursor:zoom_factor")
-    if (zoomvalue + value) > 3.0 then
-        hl.config({ cursor = { zoom_factor = 3.0 } })
-    elseif (zoomvalue + value) < 1.0 then
-        hl.config({ cursor = { zoom_factor = 1.0 } })
-    else
-        hl.config({ cursor = { zoom_factor = zoomvalue + value } })
-    end
+local MIN_ZOOM = 1.0
+local MAX_ZOOM = 4.0
+local STEP = 1.1
+
+local function set_zoom(factor)
+  local clamped = math.max(MIN_ZOOM, math.min(MAX_ZOOM, factor))
+  hl.config({
+    cursor = {
+      zoom_factor = clamped,
+    },
+  })
 end
-hl.bind(mainMod .. " + Minus",   function() zoomfunction(-0.3) end, { repeating = true })
-hl.bind(mainMod .. " + Plus",    function() zoomfunction(0.3) end,  { repeating = true })
-hl.bind(mainMod .. " + code:82", function() zoomfunction(-0.3) end, { repeating = true }) -- Keypad 0 / Ins
-hl.bind(mainMod .. " + code:86", function() zoomfunction(0.3) end,  { repeating = true }) -- Keypad +
+
+local function adjust_zoom(mult)
+  local current = hl.get_config("cursor.zoom_factor") or MIN_ZOOM
+  set_zoom(current * mult)
+end
+
+-- Zoom in / out with SUPER + scroll wheel
+hl.bind("SUPER + CTRL + mouse_down", function()
+  adjust_zoom(STEP)
+end, { description = "Zoom in" })
+
+hl.bind("SUPER + CTRL + mouse_up", function()
+  adjust_zoom(1 / STEP)
+end, { description = "Zoom out" })
+
+-- Reset zoom
+hl.bind("SUPER + SHIFT + mouse_down", function()
+  set_zoom(MIN_ZOOM)
+end, { description = "Reset zoom" })
+
+hl.bind("SUPER + SHIFT + mouse_up", function()
+  set_zoom(MIN_ZOOM)
+end, { description = "Reset zoom" })
 
 ------------------
 ---- LAUNCHER ----
@@ -117,6 +138,10 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd(noctCall .. "media previous"), { locke
 -- Brightness
 hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd(noctCall .. "brightness-up"),   { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(noctCall .. "brightness-down"), { locked = true, repeating = true })
+
+-- Monitors
+-- Turn off the Huion Kamvas monitor
+hl.bind("SUPER + SHIFT + M", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/hypr-toggle-monitor"))
 
 -------------------
 ---- UTILITIES ----
