@@ -80,8 +80,23 @@ hl.window_rule({
     workspace = "name:code"
 })
 
+-- Launch art apps directly on the pen display
+hl.window_rule({
+    workspace = "name:draw",
+    match = { class = "^(krita|gimp|inkscape|blender|org.kde.krita|[Rr]ebelle.*)$" },
+})
+
+-- Float Rebelle dialogs so they don't resize your main canvas
+hl.window_rule({
+    float = true,
+    match = {
+        class = "^([Rr]ebelle.*)$",
+        title = "negative:^(Rebelle 8.*)$",
+    },
+})
+
 -- Opacity Overrides
-local terminals = "^(kitty|ghostty|[Kk]onsole|Alacritty|gnome-terminal|xfce[0-9]?-terminal)$"
+local terminals = "^(ptyxis|kitty|ghostty|[Kk]onsole|Alacritty|gnome-terminal|xfce[0-9]?-terminal)$"
 
 hl.window_rule({ match = { class = "^(firefox|zen)$" }, opacity = "1.0 override" })
 hl.window_rule({ match = { class = terminals }, opacity = "1.0 override" }) -- Override opacity in favor of terminal settings for opacity. If your terminal doesn't support transparency, you can remove this rule.
@@ -176,5 +191,5 @@ hl.window_rule({
     match = {
         class = "^(discord|[Cc]ord|com\\.discordapp\\.Discord)$",
     },
-    workspace = "8 silent",
+    workspace = "chat silent",
 })
