@@ -1,6 +1,6 @@
 [general]
 import = [
-    "~/.config/alacritty/themes/themes/flwyd.toml"
+    "~/.config/alacritty/flwyd-theme.toml"
 ]
 
 [window.padding]
