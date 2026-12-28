@@ -73,6 +73,32 @@ hl.window_rule({
 	},
 	float = true,
 })
+-- zed
+hl.window_rule({
+    name = "zed-code-workspace",
+    match = { class = "^(dev\\.zed\\.Zed)$" },
+    workspace = "name:code"
+})
+-- firefox
+hl.window_rule({
+    name = "firefox-web-workspace",
+    match = { class = "^(firefox-esr)$" },
+    workspace = "name:web",
+})
+
+-- 2. Pull the 'web' workspace to your currently focused monitor when Firefox opens
+hl.on("window.open", function(win)
+    if win.class:match("firefox-esr") then
+        local active_mon = hl.get_active_monitor()
+        if active_mon then
+            hl.dispatch(hl.dsp.workspace.move_to_monitor({
+                workspace = "name:web",
+                monitor = active_mon.name,
+            }))
+            hl.dispatch(hl.dsp.focus({ workspace = "name:web" }))
+        end
+    end
+end)
 
 -- Opacity Overrides
 local terminals = "^(kitty|ghostty|[Kk]onsole|Alacritty|gnome-terminal|xfce[0-9]?-terminal)$"
